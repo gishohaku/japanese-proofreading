@@ -5,6 +5,7 @@ zip コマンドのない環境（Windows など）でも動くよう、標準�
 """
 from __future__ import annotations
 
+import sys
 import zipfile
 from pathlib import Path
 
@@ -35,4 +36,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    # Windows では標準出力が cp1252 や cp932 になり、日本語のメッセージを出せずに落ちることがあるため UTF-8 に固定する
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     main()
