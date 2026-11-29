@@ -39,9 +39,10 @@ jobs:
           PYTHONIOENCODING: cp932
           PYTHONUTF8: "0"
         run: python tests/check_regression.py
+      # package.py は zipfile を使うため、どの OS でも動くことを確かめる
       - name: Package skill
-        if: runner.os == 'Linux'
         run: python scripts/package.py
+      # 中身は OS によらず同じなので、成果物のアップロードは1つの OS に絞る（同名の成果物は衝突する）
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux'
         with:
