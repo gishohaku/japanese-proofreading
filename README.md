@@ -70,7 +70,8 @@ cp -r skills/japanese-proofreading <プロジェクト>/.claude/skills/
 `.skill` ファイルを作成し、claude.ai のスキル設定からアップロードします。GitHub Actions の実行結果（Artifacts）からもダウンロードできます。
 
 ```bash
-./scripts/package.sh
+# Windows で python3 が見つからない場合は、python または py -3 に置き換える
+python3 scripts/package.py
 # → dist/japanese-proofreading.skill
 ```
 
@@ -83,11 +84,15 @@ cp -r skills/japanese-proofreading <プロジェクト>/.claude/skills/
 
 初回実行時に textlint の依存関係（同義語辞書を含めて約 30MB）をインストールします。スキルのディレクトリが書き込み禁止の場合は、`~/.cache/japanese-proofreading/` にインストールします。インストール先は環境変数 `JAPANESE_PROOFREADING_CACHE` で変更できます。Node.js がない、または接続できない環境では、textlint を使わずにルール集だけで校正します。
 
+macOS、Linux、Windows で動きます（CI で3つの OS とも確認しています）。Windows で `python3` が見つからない（または Microsoft Store が開く）場合は、本書のコマンドの `python3` を `python` または `py -3` に読み替えてください。各コマンドの近くにも同じ注記を入れています。
+
 ## スクリプトだけを使う
 
 Claude を使わずに、エディターや CI からスクリプトを直接実行できます。
 
 ```bash
+# Windows で python3 が見つからない場合は、python または py -3 に置き換える
+
 # textlint の指摘を、ルールIDに対応付けて文ごとに表示
 python3 skills/japanese-proofreading/scripts/lint.py chapters/*.md
 
@@ -100,6 +105,7 @@ python3 skills/japanese-proofreading/scripts/consistency.py chapters/*.md
 回帰テストは次のとおりです。誤りを1文に1つずつ埋め込んだ原稿で、スクリプトが検出すべき誤りを検出できるかを確かめます。CI でも実行しています。
 
 ```bash
+# Windows で python3 が見つからない場合は、python または py -3 に置き換える
 python3 tests/check_regression.py
 ```
 
@@ -149,7 +155,7 @@ npx textlint --config .textlintrc.json <原稿>
 │   └── textlint/                       textlint の設定と prh 辞書
 ├── examples/sample.md                  動作確認用の原稿
 ├── tests/                              回帰テスト（誤りを埋め込んだ原稿と期待値）、Claude の判定の評価（evals/）
-├── scripts/package.sh                  .skill ファイルの作成
+├── scripts/package.py                  .skill ファイルの作成
 └── .github/workflows/check.yml         CI
 ```
 
